@@ -1,0 +1,22 @@
+{
+  "//": "Standard-cell library selection presets per PDK family.",
+  "//": "IHP-Open-PDK @ 04d45a1… : IHP ships one stdcell lib per family.",
+  "//": "Note: ETH's EZ130 8T lib exists for SG13G2 but is NOT part of the PDK",
+  "//": "(community-packaged in IIC-OSIC-TOOLS only) — not selectable here.",
+
+  "pdk::ihp-sg13g2": {
+    "STD_CELL_LIBRARY": "sg13g2_stdcell"
+  },
+
+  "pdk::ihp-sg13cmos5l": {
+    "STD_CELL_LIBRARY": "sg13cmos5l_stdcell"
+  },
+
+  "pdk::gf180mcu*": {
+    "STD_CELL_LIBRARY": "gf180mcu_fd_sc_mcu7t5v0"
+  },
+
+  "pdk::sky130*": {
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd"
+  }
+}
