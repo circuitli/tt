@@ -88,7 +88,7 @@ $(MACRO_NAMES):
 	RAW_LIB=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.lib" -print -quit); \
 	RAW_GDS=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.gds" -print -quit); \
 	RAW_NL=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.nl.v" -print -quit); \
-	sed -n '1,15p' "$RAW_NL"\
+	[ -n "$$RAW_NL" ] && sed -n '1,15p' "$$RAW_NL" || true; \
 	RAW_PNL=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.pnl.v" -print -quit); \
 	RAW_SPEF=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.spef" -print -quit); \
 	\
