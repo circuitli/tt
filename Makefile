@@ -98,15 +98,17 @@ $(MACRO_NAMES):
 		cp "$$RAW_NL" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		docker run --rm -v "$(CURDIR)":/work -w /work \
 		  ghcr.io/librelane/librelane:$(LIBRELANE_VERSION) \
-		  yosys -p "read_verilog $(OUTPUT_DIR)/nl/$@.nl.v; hierarchy -top $@; write_verilog -noattr $(OUTPUT_DIR)/nl/$@.nl.v" \
+		  yosys -p "read_verilog $$(OUTPUT_DIR)/nl/$$@.nl.v; hierarchy -top $$@; write_verilog -noattr $$(OUTPUT_DIR)/nl/$@.nl.v" \
 		  || exit 1; \
+		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$$(OUTPUT_DIR)/nl/$$@.nl.v"; \
 	fi; \
 	if [ -n "$$RAW_PNL" ]; then \
 		cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
 		docker run --rm -v "$(CURDIR)":/work -w /work \
 		  ghcr.io/librelane/librelane:$(LIBRELANE_VERSION) \
-		  yosys -p "read_verilog $(OUTPUT_DIR)/pnl/$@.pnl.v; hierarchy -top $@; write_verilog -noattr $(OUTPUT_DIR)/pnl/$@.pnl.v" \
+		  yosys -p "read_verilog $$(OUTPUT_DIR)/pnl/$$@.pnl.v; hierarchy -top $$@; write_verilog -noattr -nodec $$(OUTPUT_DIR)/pnl/$@.pnl.v" \
 		  || exit 1; \
+		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$$(OUTPUT_DIR)/pnl/$$@.pnl.v"; \
 	fi; \
 	if [ -n "$$RAW_SPEF" ]; then cp "$$RAW_SPEF" "$(OUTPUT_DIR)/spef"; fi; \
 	\
