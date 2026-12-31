@@ -95,12 +95,19 @@ $(MACRO_NAMES):
 	if [ -n "$$RAW_LIB"  ]; then cp "$$RAW_LIB"  "$(OUTPUT_DIR)/lib"; fi; \
 	if [ -n "$$RAW_GDS"  ]; then cp "$$RAW_GDS"  "$(OUTPUT_DIR)/gds"; fi; \
     if [ -n "$$RAW_NL" ]; then \
+		cp "$$RAW_NL" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		docker run --rm -v "$(CURDIR)":/work -w /work \
 		  ghcr.io/librelane/librelane:$(LIBRELANE_VERSION) \
-		  yosys -p "read_verilog $(OUTPUT_DIR)/nl/$(notdir $$RAW_NL); hierarchy -top $@; write_verilog -noattr $$(OUTPUT_DIR)/nl/$$@.nl.v" || exit 1; \
-		rm -f "$$(OUTPUT_DIR)/nl/$$(notdir $$RAW_NL)"; \
-	fi
-	if [ -n "$$RAW_PNL"  ]; then cp "$$RAW_PNL"  "$(OUTPUT_DIR)/pnl"; fi; \
+		  yosys -p "read_verilog $(OUTPUT_DIR)/nl/$@.nl.v; hierarchy -top $@; write_verilog -noattr $(OUTPUT_DIR)/nl/$@.nl.v" \
+		  || exit 1; \
+	fi; \
+	if [ -n "$$RAW_PNL" ]; then \
+		cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
+		docker run --rm -v "$(CURDIR)":/work -w /work \
+		  ghcr.io/librelane/librelane:$(LIBRELANE_VERSION) \
+		  yosys -p "read_verilog $(OUTPUT_DIR)/pnl/$@.pnl.v; hierarchy -top $@; write_verilog -noattr $(OUTPUT_DIR)/pnl/$@.pnl.v" \
+		  || exit 1; \
+	fi; \
 	if [ -n "$$RAW_SPEF" ]; then cp "$$RAW_SPEF" "$(OUTPUT_DIR)/spef"; fi; \
 	\
 	echo "✅ Successfully delivered abstract views for [$@] to: $(OUTPUT_DIR)"
