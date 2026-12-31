@@ -97,6 +97,8 @@ $(MACRO_NAMES):
 	if [ -n "$$RAW_NL" ]; then \
 		cp "$$RAW_NL" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
+		sed -i -E '1s/^([[:space:]]*module[[:space:]]+[A-Za-z0-9_]+[[:space:]]*)\(/\1(VGND,\n    VPWR,\n    /' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
+		sed -i -E 's/^\);/  inout VGND;\n  inout VPWR;\n);/' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 	fi; \
 	if [ -n "$$RAW_PNL" ]; then \
 		cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
