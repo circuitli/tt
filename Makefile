@@ -99,11 +99,10 @@ $(MACRO_NAMES):
 		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 	fi; \
 	if [ -n "$$RAW_PNL" ]; then \
-		cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
-		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
-		mkdir -p "$(OUTPUT_DIR)/vh"; \
-		{ sed -n '/^module/,/);/p' "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
-		  echo 'endmodule'; } > "$(OUTPUT_DIR)/vh/$@.vh"; \
+			cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
+			sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
+			mkdir -p "$(OUTPUT_DIR)/vh"; \
+			{ sed -n '/^module/,/);/p' "$(OUTPUT_NAME) \
 	fi; \
 	if [ -n "$$RAW_SPEF" ]; then cp "$$RAW_SPEF" "$(OUTPUT_DIR)/spef"; fi; \
 	\
