@@ -82,7 +82,7 @@ $(MACRO_NAMES):
 	fi; \
 	\
 	echo "📦 Extracting abstract views for macro: $@"; \
-	mkdir -p "$(OUTPUT_DIR)/lef" "$(OUTPUT_DIR)/lib" "$(OUTPUT_DIR)/gds" "$(OUTPUT_DIR)/nl" "$(OUTPUT_DIR)/pnl" "$(OUTPUT_DIR)/spef"; \
+	mkdir -p "$(OUTPUT_DIR)/lef" "$(OUTPUT_DIR)/lib" "$(OUTPUT_DIR)/gds" "$(OUTPUT_DIR)/nl" "$(OUTPUT_DIR)/pnl" "$(OUTPUT_DIR)/vh" "$(OUTPUT_DIR)/spef"; \
 	\
 	RAW_LEF=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.lef" -print -quit); \
 	RAW_LIB=$$(find $(BUILD_DIR)/$@/runs/ -type f -name "*.lib" -print -quit); \
@@ -94,13 +94,16 @@ $(MACRO_NAMES):
 	if [ -n "$$RAW_LEF" ] ; then cp "$$RAW_LEF"  "$(OUTPUT_DIR)/lef"; fi; \
 	if [ -n "$$RAW_LIB"  ]; then cp "$$RAW_LIB"  "$(OUTPUT_DIR)/lib"; fi; \
 	if [ -n "$$RAW_GDS"  ]; then cp "$$RAW_GDS"  "$(OUTPUT_DIR)/gds"; fi; \
-    if [ -n "$$RAW_NL" ]; then \
+	if [ -n "$$RAW_NL" ]; then \
 		cp "$$RAW_NL" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 	fi; \
 	if [ -n "$$RAW_PNL" ]; then \
 		cp "$$RAW_PNL" "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
-		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$$(OUTPUT_DIR)/pnl/$$@.pnl.v"; \
+		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
+		mkdir -p "$(OUTPUT_DIR)/vh"; \
+		{ sed -n '/^module/,/);/p' "$(OUTPUT_DIR)/pnl/$@.pnl.v"; \
+		  echo 'endmodule'; } > "$(OUTPUT_DIR)/vh/$@.vh"; \
 	fi; \
 	if [ -n "$$RAW_SPEF" ]; then cp "$$RAW_SPEF" "$(OUTPUT_DIR)/spef"; fi; \
 	\
