@@ -99,7 +99,7 @@ $(MACRO_NAMES):
 		cp "$$RAW_NL" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		sed -i -E 's/^(output|input)[[:space:]]+(VGND|VPWR)\b/inout \2/' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		sed -i -E '1s/^([[:space:]]*module[[:space:]]+[A-Za-z0-9_]+[[:space:]]*)\(/\1(VGND,\n    VPWR,\n    /' "$(OUTPUT_DIR)/nl/$@.nl.v"; \
-		awk 'BEGIN{d=0} {print} !d && /\);[ \t]*$/ {print "  inout VGND;"; print "  inout VPWR;"; d=1}' \
+		awk 'BEGIN{d=0} {print} !d && index($$0,");") {print "  inout VGND;"; print "  inout VPWR;"; d=1}' \
 		  "$(OUTPUT_DIR)/nl/$@.nl.v" > "$(OUTPUT_DIR)/nl/$@.nl.v.tmp" && mv "$(OUTPUT_DIR)/nl/$@.nl.v.tmp" "$(OUTPUT_DIR)/nl/$@.nl.v"; \
 		echo "=== nl.v header after fix ==="; \
 		head -n 15 "$(OUTPUT_DIR)/nl/$@.nl.v"; \
